@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LocalStorage Input Save</title>
+
+</head>
+<body>
+
+<h2>Save & Show Text Using LocalStorage</h2>
+
+<input type="text" id="inputText" placeholder="Enter text here">
+<button id="saveBtn">Save</button>
+
+<p id="displayText"></p>
+
+<script>
+    const btn= document.getElementById("saveBtn");
+    const disp=document.getElementById("displayText")
+
+       btn.addEventListener("click", function() {
+
+        let userValue = document.getElementById("inputText").value;
+
+        localStorage.setItem("myText", userValue);
+
+        let storedValue = localStorage.getItem("myText");
+
+        disp.textContent = "Saved Text: " + storedValue;
+    });
+</script>
+
+</body>
+</html>
